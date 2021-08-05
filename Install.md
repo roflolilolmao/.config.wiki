@@ -21,12 +21,12 @@ sudo apt update
 sudo apt upgrade
 sudo apt install zsh unzip
   
-chsh -s /bin/zsh [user]
+chsh -s /bin/zsh $user_linux
 
 # Set up your SSH stuff if necessary
 # https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 
-git clone git@github.com:[github_username]/.config --recursive
+git clone git@github.com:$github_username/.config --recursive
 cd .config
 
 # Zsh only looks for `~/.zshenv`
