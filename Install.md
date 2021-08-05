@@ -12,7 +12,7 @@ If you don't know which one to use, FiraCode is a good start.
 ## WSL
 
 By default, this configuration should be cloned in `~/.config`. [This can be
-changed](#changing-the-repository-s-location).
+changed](#changing-the-repositorys-location).
 
 Run the following commands.
 
