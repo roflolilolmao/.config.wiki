@@ -1,6 +1,12 @@
 # Install
 
-## Fonts
+## Requirements
+
+### WSL
+
+There are two versions of WSL. They have different use cases and, in doubt, WSL 2 should be used. In fact it will be the default in a few weeks. Carefully follow [the official doc](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to set it up.
+
+### Fonts
 
 Nerd fonts are fonts that contain thousands of useful glyphs. Using one will
 make everything prettier. I highly recommend using one and this repository
@@ -9,27 +15,33 @@ If you don't know which one to use, FiraCode is a good start.
 
 [Download a Nerd Font](https://www.nerdfonts.com/font-downloads).
 
-## WSL
+## Install procedure
+
+Start by creating your `.config` repository on GitHub. You can use the [template](https://github.com/roflolilolmao/.config/generate).
+
+### WSL
 
 By default, this configuration should be cloned in `~/.config`. [This can be
 changed](#changing-the-repositorys-location).
 
-Run the following commands.
+On Ubuntu, run the following commands. If using another distro, it's mostly the same but different. Good luck!
 
 ```zsh
 sudo apt update
 sudo apt upgrade
 sudo apt install zsh unzip
   
-chsh -s /bin/zsh $user_linux
+# Replace `$linux_user` with your linux username
+chsh -s /bin/zsh $linux_user
 
 # Set up your SSH stuff if necessary
 # https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 
+# Replace `$github_username` with your GitHub username
 git clone git@github.com:$github_username/.config --recursive
 cd .config
 
-# Zsh only looks for `~/.zshenv`
+# Zsh only looks for its own main configuration file at `~/.zshenv`
 ln -s $(pwd)/zsh/.zshenv ~/.zshenv
 
 curl -L -o nvim.appimage https://github.com/neovim/neovim/releases/download/v0.5.0/nvim.appimage
@@ -55,17 +67,26 @@ this line:
 export XDG_CONFIG_HOME="$HOME/.config"
 ```
 
-## SSH
+And remake the symbolic link:
+
+```zsh
+# Zsh only looks for its own main configuration file at `~/.zshenv`
+# Run from the config repository:
+ln -s $(pwd)/zsh/.zshenv ~/.zshenv
+```
+
+### SSH
 
 To start up the ssh agent with the shell, you can add these two lines to
 `zsh/.zshrc`:
 
 ```zsh
 eval $(ssh-agent -s) > /dev/null
-ssh-add ~/.ssh/your_private_key 2> /dev/null
+# Replace `$your_private_key` with the name of the file
+ssh-add ~/.ssh/$your_private_key 2> /dev/null
 ```
 
-## wsl.conf
+### wsl.conf
 
 Optionally, [the Windows %PATH% can be removed from the linux
 $PATH](https://stackoverflow.com/a/63195953/12474293). Some programs will slow
