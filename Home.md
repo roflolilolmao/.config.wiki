@@ -4,9 +4,9 @@ If you have any questions or comments, don't hesitate to [open issues](https://g
 
 ## Main pages
 
-- [Neovim](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 - [The install procedure](https://github.com/roflolilolmao/.config/wiki/Install)
 - [You can configure Zsh](https://github.com/roflolilolmao/.config/wiki/Zsh-configuration)
+- [Neovim cheat sheet](https://github.com/roflolilolmao/.config/wiki/Neovim)
 
 ## Other information on this wiki
 
