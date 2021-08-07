@@ -15,6 +15,17 @@ options, functions, features, built-in plugins are documented.
 | `<C-d>` | half a screen down |
 | `<C-u>` | half a screen up |
 
+## Searching
+
+| map | what |
+| -- | -- |
+| `/text<CR>` | search for `text` in the buffer, downwards |
+| `?text<CR>` | search for `text` in the buffer, upwards |
+| `*` | search for the word under the cursor in the buffer, downwards |
+| `#` | search for the word under the cursor in the buffer, upwards |
+| `n` | next occurence of search |
+| `N` | previous occurence of search |
+
 ## Buffers
 
 | map | what |
@@ -53,12 +64,34 @@ options, functions, features, built-in plugins are documented.
 | `^` | beginning of line (after white space) |
 | `0` | beginning of line (before white space) |
 | `$` | end of line |
+| `n` | next occurence of search |
+| `N` | previous occurence of search |
 | `gg` | beginning of file |
 | `G` | end of file |
 | `#G` | line `#` |
 | `'*` | mark `*` |
 
 Use a number before to repeat the motion; for example: `3E` goes to the end of the third WORD after the cursor.
+
+## Text objects
+
+| map | what |
+| -- | -- |
+| `iw` | inner word |
+| `aw` | outer word |
+| `iW` | inner WORD |
+| `i(` | inner parentheses |
+| `i[` | inner brackets |
+| `i{` | inner butterflies |
+| `ip` | inner paragraph |
+
+`i*` is always inner, `a*` is always outer. You can also use numbers before a text object.
+
+Examples:
+
+`daw` deletes the word under the cursor.
+
+Given a text that looks like this: `ft_salut(NULL, ft_mabite("est très grande"))` with the cursor on `è`. You could type `c2i(` to get to this state: `ft_salut()` in insert mode, with the cursor inside the parentheses.
 
 ## Operators
 
@@ -104,22 +137,6 @@ For example, `3>>` will indent 3 lines; `"+yG` will copy lines until the end of 
 | `<C-w>` | deletes the last word |
 | `<C-u>` | deletes the insertion or line |
 
-## Text objects
-
-| map | what |
-| -- | -- |
-| `iw` | inner word |
-| `aw` | outer word |
-| `iW` | inner WORD |
-| `i(` | inner parentheses |
-| `i[` | inner brackets |
-| `i{` | inner butterflies |
-| `ip` | inner paragraph |
-
-`i*` is always inner, `a*` is always outer.
-
-Example: `diw` deletes the word under the cursor.
-
 ## Enter visual
 
 | map | how |
@@ -146,26 +163,6 @@ typing `"rp`.
 
 The unnamed register is `"`. The operating system's clipboard is `+`.
 
-### Macros
-
-Macros are a way to repeat actions automatically. They use the registers so you can make several, write and edit them by manipulating their registers.
-
-| map | action |
-| -- | -- |
-| `q*` | start recording a macro in register `*` |
-| `q` | stop recording -> register `*` contains the sequence of keys pressed during the recording |
-| `@*` | read the register `*` and execute the keys in order |
-| `@@` | execute the last executed register |
-
-Example:
-
-Record an insertion: `qaoprintf("salut");<Esc>q`.
-Now, the `a` register contains `oprintf("salut");^m`.
-Use the macro: `@a`. I have inserted the exact same line again! woohoo
-Now, you could `@@@@@@@@@@@@@@@@@@@` and re-insert that same line again.
-
-This example is of course not very useful but you can rapidly make some pretty big edits when you start getting used to using macros.
-
 ### Marks
 
 Marks are "bookmarks". You can set a mark with `m`. You can go to the beginning of the line which is marked with `'`. You can go to the char which is marked with `\``. As for registers, marks are named.
@@ -179,3 +176,20 @@ Marks are "bookmarks". You can set a mark with `m`. You can go to the beginning 
 For example, `ma` sets a mark named `a`. I can then move around and do stuff elsewhere and return to the precise char marked by typing `\`a`.
 
 Lower case marks (`a`, `b`, etc.) are local to the buffer. Upper case marks (`A`, `B`, etc.) are global. This means you can go to a global mark even if it is in another buffer.
+
+### Macros
+
+Macros are a way to repeat actions automatically. They use the registers so you can make several, write and edit them by manipulating their registers.
+
+| map | action |
+| -- | -- |
+| `q*` | start recording a macro in register `*` |
+| `q` | stop recording -> register `*` contains the sequence of keys pressed during the recording |
+| `@*` | read the register `*` and execute the keys in order |
+| `@@` | execute the last executed register |
+
+Example:
+
+Record an insertion: `qaoprintf("salut");<Esc>q`. Now, the `a` register contains `oprintf("salut");^e`. Use the macro: `@a`. I have inserted the exact same line again! Woohoo! Now, you could `@@@@@@@@@@@@@@@@@@@@` and re-insert that same line again at will.
+
+This example is of course not very useful but you can rapidly make some pretty big edits when you start getting used to using macros.
