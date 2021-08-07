@@ -6,30 +6,14 @@ options, this is explained in detail in the `helphelp` section of the
 `help`. Use `\<C-]>` to follow a link in the help, `\<C-t>` to go back. All vim
 options, functions, features, built-in plugins are documented.
 
-### Registers
-
-When you use the `d`, `c` or `y` operator, the deleted, changed or yanked text
-goes into a register. If you don't specify any, the unnamed register is
-used.
-
-When you use `p` or `P`, the pasted text comes from a register. When not
-specified, the unnamed register is used.
-
-To specify a register, the `"` command is used, then press the key of the
-register you want to access. For example, `"rdd` will delete the current line
-and put its content into the `r` register. You can then paste it somewhere by
-typing `"rp`.
-
-The unnamed register is `"`. The operating system's clipboard is `+`.
-
 ## Moving the view
 
 | map | where |
 | -- | -- |
-| `\<C-f>` | screen down |
-| `\<C-b>` | screen up |
-| `\<C-d>` | half a screen down |
-| `\<C-u>` | half a screen up |
+| `<C-f>` | screen down |
+| `<C-b>` | screen up |
+| `<C-d>` | half a screen down |
+| `<C-u>` | half a screen up |
 
 ## Buffers
 
@@ -37,19 +21,20 @@ The unnamed register is `"`. The operating system's clipboard is `+`.
 | -- | -- |
 | `:bn` | next buffer |
 | `:bp` | previous buffer |
+| `:bd` | close buffer |
 
 ## Windows
 
 | map | what |
 | -- | -- |
-| `\<C-w>s` | split horizontal |
-| `\<C-w>v` | split vertical |
-| `\<C-w>h` | move left |
-| `\<C-w>j` | move down |
-| `\<C-w>k` | move up |
-| `\<C-w>l` | move right |
-| `\<C-w>q` | close |
-| `\<C-w>o` | close all others |
+| `<C-w>s` | split horizontal |
+| `<C-w>v` | split vertical |
+| `<C-w>h` | move left |
+| `<C-w>j` | move down |
+| `<C-w>k` | move up |
+| `<C-w>l` | move right |
+| `<C-w>q` | close |
+| `<C-w>o` | close all others |
 
 ## Motions
 
@@ -71,6 +56,9 @@ The unnamed register is `"`. The operating system's clipboard is `+`.
 | `gg` | beginning of file |
 | `G` | end of file |
 | `#G` | line `#` |
+| `'*` | mark `*` |
+
+Use a number before to repeat the motion; for example: `3E` goes to the end of the third WORD after the cursor.
 
 ## Operators
 
@@ -83,7 +71,9 @@ The unnamed register is `"`. The operating system's clipboard is `+`.
 | `<` | dedent |
 | `g~` | swap case |
 
-They are combined them with text-objects or motions
+They are combined them with text-objects or motions. If you repeat the operator rather than give a text-object or motion, the operator will act line-wise. Use a number before to repeat the operator.
+
+For example, `3>>` will indent 3 lines; `"+yG` will copy lines until the end of the file into the clipboard; `ci(` will delete the text inside the parentheses where the cursor is and enter insert mode.
 
 ## Enter insert mode
 
@@ -100,19 +90,19 @@ They are combined them with text-objects or motions
 
 | map | what |
 | -- | -- |
-| `\<C-r>+` | paste content of register `+` |
-| `\<C-t>` | indent |
-| `\<C-d>` | dedent |
-| `\<C-p>` | previous completion |
-| `\<C-n>` | next completion |
+| `<C-r>+` | paste content of register `+` |
+| `<C-t>` | indent |
+| `<C-d>` | dedent |
+| `<C-p>` | previous completion |
+| `<C-n>` | next completion |
 
 ## Insert mode, Command mode, Shell
 
 | map | what |
 | -- | -- |
-| `\<C-h>` | deletes the last char |
-| `\<C-w>` | deletes the last word |
-| `\<C-u>` | deletes the insertion or line |
+| `<C-h>` | deletes the last char |
+| `<C-w>` | deletes the last word |
+| `<C-u>` | deletes the insertion or line |
 
 ## Text objects
 
@@ -136,4 +126,56 @@ Example: `diw` deletes the word under the cursor.
 | -- | -- |
 | `v` | char |
 | `V` | line |
-| `\<C-v>` | block |
+| `<C-v>` | block |
+
+## More advanced stuff
+
+### Registers
+
+When you use the `d`, `c` or `y` operator, the deleted, changed or yanked text
+goes into a register. If you don't specify any, the unnamed register is
+used.
+
+When you use `p` or `P`, the pasted text comes from a register. When not
+specified, the unnamed register is used.
+
+To specify a register, the `"` command is used, then press the key of the
+register you want to access. For example, `"rdd` will delete the current line
+and put its content into the `r` register. You can then paste it somewhere by
+typing `"rp`.
+
+The unnamed register is `"`. The operating system's clipboard is `+`.
+
+### Macros
+
+Macros are a way to repeat actions automatically. They use the registers so you can make several, write and edit them by manipulating their registers.
+
+| map | action |
+| -- | -- |
+| `q*` | start recording a macro in register `*` |
+| `q` | stop recording -> register `*` contains the sequence of keys pressed during the recording |
+| `@*` | read the register `*` and execute the keys in order |
+| `@@` | execute the last executed register |
+
+Example:
+
+Record an insertion: `qaoprintf("salut");<Esc>q`.
+Now, the `a` register contains `oprintf("salut");^m`.
+Use the macro: `@a`. I have inserted the exact same line again! woohoo
+Now, you could `@@@@@@@@@@@@@@@@@@@` and re-insert that same line again.
+
+This example is of course not very useful but you can rapidly make some pretty big edits when you start getting used to using macros.
+
+### Marks
+
+Marks are "bookmarks". You can set a mark with `m`. You can go to the beginning of the line which is marked with `'`. You can go to the char which is marked with `\``. As for registers, marks are named.
+
+| map | action |
+| -- | -- |
+| `m*` | set mark named `*` |
+| `'*` | go to line marked `*` |
+| `\`*` | go to char marked `*` |
+
+For example, `ma` sets a mark named `a`. I can then move around and do stuff elsewhere and return to the precise char marked by typing `\`a`.
+
+Lower case marks (`a`, `b`, etc.) are local to the buffer. Upper case marks (`A`, `B`, etc.) are global. This means you can go to a global mark even if it is in another buffer.
