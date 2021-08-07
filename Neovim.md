@@ -1,7 +1,7 @@
 # Neovim cheat sheet
 
 Most important command: `:help` or `<F1>` in normal mode. Abuse it. `:help
-helphelp` is also very useful.`:help word\<Tab>` to search through some
+helphelp` is also very useful.`:help word<Tab>` to search through some
 options, this is explained in detail in the `helphelp` section of the
 `help`. Use `<C-]>` to follow a link in the help, `<C-t>` to go back. All vim
 options, functions, features, built-in plugins are documented.
