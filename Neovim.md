@@ -6,6 +6,10 @@ options, this is explained in detail in the `helphelp` section of the
 `help`. Use `<C-]>` to follow a link in the help, `<C-t>` to go back. All vim
 options, functions, features, built-in plugins are documented.
 
+## Lua configuration
+
+Check out [this awesome guide](https://github.com/nanotee/nvim-lua-guide).
+
 ## Moving the view
 
 | map | where |
